@@ -20,6 +20,8 @@ In contrast, SCN9A is a gene that encodes for Nav1.7. Nav1.7 is a voltage-gated 
 
 I used the single-nucleus RNA-seq dataset from Nguyen et al. (2021), "Single-nucleus transcriptomic analysis of human dorsal root ganglion neurons" (*eLife*), available in GEO under accession GSE168243. It contains 1,837 neuronal nuclei from human lumbar (L4 and L5) dorsal root ganglia, collected from transplant donors. A nucleus is the compartment of a cell that holds its DNA, and in this kind of experiment each nucleus is isolated and its RNA is sequenced to show which genes that cell is using. The DRG (dorsal root ganglion) is a cluster of sensory neuron cell bodies just outside the spinal cord, and it includes the pain-sensing neurons (nociceptors).
 
-##Methods 
+## Methods 
+I used Python in Google Colab, using pandas and matplotlib 
+First I built a table of 5 gene (NTRK1, NGF, SCN9A, PRDM12, SCN11A)
 
 
