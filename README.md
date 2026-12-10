@@ -22,6 +22,35 @@ I used the single-nucleus RNA-seq dataset from Nguyen et al. (2021), "Single-nuc
 
 ## Methods 
 I used Python in Google Colab, using pandas and matplotlib 
-First I built a table of 5 gene (NTRK1, NGF, SCN9A, PRDM12, SCN11A)
+First I built a table of 5 gene (NTRK1, NGF, SCN9A, PRDM12, SCN11A) with columns for the protein, its role, the type of failure (development or signaling, my classification based on the literature), and the inheritance pattern. The inheritance column comes from the gene table in Drissi et al. (2020), and the mechanism comes from that paper and Indo (2012).
+
+Second,  I downloaded the dataset archive from GEO (GSE168243), unpacked it, and loaded the 6 sample files (one per preparation) into pandas.
+
+Third, I merged the files into one table with 58,188 genes and 1,837 nuclei. To check the merge, I confirmed that the nuclei count matched the sum of the six files (212 + 152 + 770 + 281 + 80 + 342) and that the table had no missing values.
+
+Fourth, For each gene in my panel, I calculated the percentage of nuclei where the gene was detected, meaning at least one RNA read was counted. I divided the number of nuclei with a count above zero by the total of 1,837 and multiplied by 100.
+
+Lastly, I made 4 figures: the number of genes by failure type, the number of genes by inheritance pattern, the percentage of neurons with each gene detected (colored by failure type), and a diagram comparing the normal NGF-TrkA pathway with CIPA and with SCN9A loss of function.
+
+## Results 
+
+Across 1,837 human DRG neurons, SCN9A was detected in the most nuclei (70.0%), followed by SCN11A (56.6%), NTRK1 (33.5%), PRDM12 (24.6%), and NGF least often (3.2%). The two sodium channel genes, which fall under the "signaling" failure type, were the most widely detected. NGF being so rare fits the biology: NGF is a signal that neurons receive, and it is made mainly by the tissues they connect to, not by the neurons themselves. NTRK1, which encodes the NGF receptor TrkA, was detected in about a third of neurons, which fits the idea that only some sensory neurons depend on NGF.
+
+![Figure 1: Number of genes in the panel by type of failure](fig1_failure_type.png)
+
+![Figure 2: Number of genes in the panel by inheritance pattern](fig2_inheritance.png)
+
+![Figure 3: Percentage of human DRG neurons (n = 1,837) with each gene detected, colored by failure type](fig3_expression.png)
+
+![Figure 4: Mechanism diagram comparing the normal NGF-TrkA pathway, CIPA, and SCN9A loss of function](fig4_mechanism.png)
+
+## Limitations 
+
+I used data that had only neurons and the files I used had no cell-type labels. I can't say which neuron classes (for example, nociceptors) express each gene, or whether NTRK1 and SCN9A are found in the same cells. My gene panel is only small, only five genes, and the development vs. signaling classification is mine, based on the literature. The data are from adult neurons, so how often a development gene is detected here says nothing about how important it was earlier in life.
+
+## What I learned 
+
+One of the most important thing I learned is that CIPA and SCN9A related painlessness fail in opposite ways. In CIPA the pain-sensing neurons die during development, while in SCN9A the neurons are present but they cannot fire signals. 
+I predicted that NGF would be widely detected was wrong, which lead to learn where NGF is made. 
 
 
