@@ -53,4 +53,15 @@ I used data that had only neurons and the files I used had no cell-type labels. 
 One of the most important thing I learned is that CIPA and SCN9A related painlessness fail in opposite ways. In CIPA the pain-sensing neurons die during development, while in SCN9A the neurons are present but they cannot fire signals. 
 I predicted that NGF would be widely detected was wrong, which lead to learn where NGF is made. 
 
+## Acknowledgement
+
+I wrote the code step by step with the help from an AI assistant (Claude), and ran, debugged all of it myself.
+
+## References
+1. Nguyen MQ, von Buchholtz LJ, Reker AN, Ryba NJP, Davidson S. Single-nucleus transcriptomic analysis of human dorsal root ganglion neurons. *eLife*. 2021;10:e71752. https://doi.org/10.7554/eLife.71752
+2. Drissi I, Woods WA, Woods CG. Understanding the genetic basis of congenital insensitivity to pain. *British Medical Bulletin*. 2020;133:65-78. https://doi.org/10.1093/bmb/ldaa003
+3. Indo Y. Nerve growth factor and the physiology of pain: lessons from congenital insensitivity to pain with anhidrosis. *Clinical Genetics*. 2012;82:341-350.
+
+**Dataset:** Nguyen et al. (2021). Gene Expression Omnibus accession GSE168243. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168243 
+
 
