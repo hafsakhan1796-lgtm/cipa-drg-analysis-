@@ -32,6 +32,28 @@ Fourth, For each gene in my panel, I calculated the percentage of nuclei where t
 
 Lastly, I made 4 figures: the number of genes by failure type, the number of genes by inheritance pattern, the percentage of neurons with each gene detected (colored by failure type), and a diagram comparing the normal NGF-TrkA pathway with CIPA and with SCN9A loss of function.
 
+## Code
+
+The full analysis is in the notebook [cipa_project.ipynb](cipa_project.ipynb). The core steps are below.
+
+```python
+# this cell is going to merge the six sample files into one table and calculate the percentage of nuclei where each gene was detected
+import glob
+import pandas as pd
+
+# load the six sample files and merge them side by side (genes = rows, nuclei = columns)
+files = sorted(glob.glob("GSM*.csv.gz"))
+tables = [pd.read_csv(f, index_col=0) for f in files]
+all_cells = pd.concat(tables, axis=1)
+
+# the five genes in the panel
+gene_list = ["NTRK1", "NGF", "SCN9A", "PRDM12", "SCN11A"]
+
+# percentage of nuclei where each gene has a count above zero
+pct_all = (all_cells.loc[gene_list] > 0).sum(axis=1) / all_cells.shape[1] * 100
+print(pct_all.round(1))
+```
+
 ## Results 
 
 Across 1,837 human DRG neurons, SCN9A was detected in the most nuclei (70.0%), followed by SCN11A (56.6%), NTRK1 (33.5%), PRDM12 (24.6%), and NGF least often (3.2%). The two sodium channel genes, which fall under the "signaling" failure type, were the most widely detected. NGF being so rare fits the biology: NGF is a signal that neurons receive, and it is made mainly by the tissues they connect to, not by the neurons themselves. NTRK1, which encodes the NGF receptor TrkA, was detected in about a third of neurons, which fits the idea that only some sensory neurons depend on NGF.
